@@ -1,12 +1,15 @@
-package com.example.smsreaderapp; // Verify this matches your package name!
+package com.example.smsreaderapp;
 
 public class SmsModel {
-    private String sender;
-    private String message;
+    private final String sender;
+    private final String message;
+    private final String category;
 
-    public SmsModel(String sender, String message) {
+    // Constructor updated to require a category
+    public SmsModel(String sender, String message, String category) {
         this.sender = sender;
         this.message = message;
+        this.category = category;
     }
 
     public String getSender() {
@@ -15,5 +18,9 @@ public class SmsModel {
 
     public String getMessage() {
         return message;
+    }
+
+    public String getCategory() {
+        return category;
     }
 }

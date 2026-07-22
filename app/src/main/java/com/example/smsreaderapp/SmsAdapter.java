@@ -1,4 +1,4 @@
-package com.example.smsreaderapp; // Verify this matches your package name!
+package com.example.smsreaderapp;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,7 +10,7 @@ import java.util.List;
 
 public class SmsAdapter extends RecyclerView.Adapter<SmsAdapter.SmsViewHolder> {
 
-    private List<SmsModel> smsList;
+    private final List<SmsModel> smsList;
 
     public SmsAdapter(List<SmsModel> smsList) {
         this.smsList = smsList;

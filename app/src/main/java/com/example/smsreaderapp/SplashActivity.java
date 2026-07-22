@@ -1,4 +1,4 @@
-package com.example.smsreaderapp; // Ensure this matches your package name!
+package com.example.smsreaderapp;
 
 import android.content.Intent;
 import android.os.Bundle;
