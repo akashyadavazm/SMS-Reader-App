@@ -1,21 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:padding="16dp"
     android:layout_margin="8dp"
-    android:background="@drawable/bg_message_box"> <!-- Linking the new border file here -->
+    android:background="@drawable/bg_message_box">
 
+    <!-- SENDER HEADER (Lato Bold) -->
     <TextView
         android:id="@+id/textSender"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Sender Number"
-        android:textStyle="bold"
         android:textSize="16sp"
-        android:textColor="@color/white" /> <!-- Changed to White -->
+        android:textColor="@color/white"
+        android:fontFamily="@font/lato_bold_italic"
+        app:fontFamily="@font/lato_bold_italic" />
 
+    <!-- MESSAGE BODY (Lato Regular) -->
     <TextView
         android:id="@+id/textMessage"
         android:layout_width="match_parent"
@@ -23,6 +28,8 @@
         android:layout_marginTop="4dp"
         android:text="Message body goes here..."
         android:textSize="14sp"
-        android:textColor="@color/white" /> <!-- Changed to White -->
+        android:textColor="@color/white"
+        android:fontFamily="@font/lato_light_italic"
+        app:fontFamily="@font/lato_light_italic" />
 
 </LinearLayout>
