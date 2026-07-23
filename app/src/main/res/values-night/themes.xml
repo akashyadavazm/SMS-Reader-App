@@ -1,7 +1,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.SMSReaderApp" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+
+        <!-- THIS APPLIES THE FONT GLOBALLY IN DARK MODE -->
+        <item name="android:fontFamily">@font/gagalin</item>
+        <item name="fontFamily">@font/gagalin</item>
+
     </style>
 </resources>

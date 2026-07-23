@@ -5,7 +5,7 @@
     android:orientation="vertical"
     android:padding="16dp"
     android:layout_margin="8dp"
-    android:background="#F5F5F5">
+    android:background="@drawable/bg_message_box"> <!-- Linking the new border file here -->
 
     <TextView
         android:id="@+id/textSender"
@@ -14,7 +14,7 @@
         android:text="Sender Number"
         android:textStyle="bold"
         android:textSize="16sp"
-        android:textColor="#000000" />
+        android:textColor="@color/white" /> <!-- Changed to White -->
 
     <TextView
         android:id="@+id/textMessage"
@@ -23,6 +23,6 @@
         android:layout_marginTop="4dp"
         android:text="Message body goes here..."
         android:textSize="14sp"
-        android:textColor="#555555" />
+        android:textColor="@color/white" /> <!-- Changed to White -->
 
 </LinearLayout>

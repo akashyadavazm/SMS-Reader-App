@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Using a group with single choice makes them act like radio buttons -->
+    <group android:checkableBehavior="single">
+        <item android:id="@+id/nav_all" android:title="All Messages" />
+        <item android:id="@+id/nav_personal" android:title="Personal" />
+        <item android:id="@+id/nav_bank" android:title="Bank" />
+        <item android:id="@+id/nav_otp" android:title="OTP" />
+        <item android:id="@+id/nav_promo" android:title="Promotions" />
+    </group>
+</menu>

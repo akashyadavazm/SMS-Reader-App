@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- State 1: When the menu item is SELECTED -->
+    <item android:state_checked="true">
+        <!-- We add a small 'inset' so the highlight doesn't touch the very edges of the screen -->
+        <inset android:insetLeft="8dp" android:insetRight="8dp" android:insetTop="4dp" android:insetBottom="4dp">
+            <shape>
+                <solid android:color="@color/primary_blue" />
+                <corners android:radius="8dp" />
+            </shape>
+        </inset>
+    </item>
+
+    <!-- State 2: When the menu item is NOT selected -->
+    <item android:drawable="@android:color/transparent" />
+</selector>

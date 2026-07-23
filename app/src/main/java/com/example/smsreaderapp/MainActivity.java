@@ -5,15 +5,20 @@ import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
-import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.navigation.NavigationView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,40 +31,70 @@ public class MainActivity extends AppCompatActivity {
     private List<SmsModel> displayList;
     private List<SmsModel> masterList;
 
+    // UI Variables
+    private DrawerLayout drawerLayout;
+    private TextView textCategoryTitle;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        getWindow().setStatusBarColor(android.graphics.Color.WHITE);
+        getWindow().setStatusBarColor(android.graphics.Color.parseColor("#0B1220"));
+
+        // 2. Keep this as 'false' so the system icons (battery, time) stay white
         androidx.core.view.WindowInsetsControllerCompat windowInsetsController =
                 androidx.core.view.WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-        windowInsetsController.setAppearanceLightStatusBars(true);
 
-        // Initialize Lists
+        if (windowInsetsController != null) {
+            windowInsetsController.setAppearanceLightStatusBars(false);
+        }
+
+        // Initialize Lists and Adapter
         displayList = new ArrayList<>();
         masterList = new ArrayList<>();
-
-        // Initialize RecyclerView
         RecyclerView recyclerView = findViewById(R.id.recyclerViewSms);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new SmsAdapter(displayList); // Adapter is bound ONLY to displayList
+        adapter = new SmsAdapter(displayList);
         recyclerView.setAdapter(adapter);
 
-        // Setup Filter Buttons
-        // Setup Filter Buttons
-        Button btnAll = findViewById(R.id.btnAll);
-        Button btnPersonal = findViewById(R.id.btnPersonal);
-        Button btnBank = findViewById(R.id.btnBank);
-        Button btnOtp = findViewById(R.id.btnOtp);     // NEW
-        Button btnPromo = findViewById(R.id.btnPromo); // NEW
+        // Initialize Drawer UI Components
+        drawerLayout = findViewById(R.id.drawerLayout);
+        NavigationView navigationView = findViewById(R.id.navigationView);
+        textCategoryTitle = findViewById(R.id.textCategoryTitle);
+        ImageView menuIcon = findViewById(R.id.menuIcon);
 
-        // Map button clicks to the filter method
-        btnAll.setOnClickListener(v -> filterList("ALL"));
-        btnPersonal.setOnClickListener(v -> filterList("PERSONAL"));
-        btnBank.setOnClickListener(v -> filterList("BANK"));
-        btnOtp.setOnClickListener(v -> filterList("OTP"));     // NEW
-        btnPromo.setOnClickListener(v -> filterList("PROMO"));
+        // Open drawer when hamburger icon is clicked
+        menuIcon.setOnClickListener(v -> drawerLayout.openDrawer(GravityCompat.START));
+
+        // Handle clicks on the drawer menu items
+        navigationView.setNavigationItemSelectedListener(item -> {
+            int id = item.getItemId();
+
+            if (id == R.id.nav_all) {
+                textCategoryTitle.setText("All Messages");
+                filterList("ALL");
+            } else if (id == R.id.nav_personal) {
+                textCategoryTitle.setText("Personal");
+                filterList("PERSONAL");
+            } else if (id == R.id.nav_bank) {
+                textCategoryTitle.setText("Bank");
+                filterList("BANK");
+            } else if (id == R.id.nav_otp) {
+                textCategoryTitle.setText("OTP");
+                filterList("OTP");
+            } else if (id == R.id.nav_promo) {
+                textCategoryTitle.setText("Promotions");
+                filterList("PROMO");
+            }
+
+            // Close the drawer automatically after making a selection
+            drawerLayout.closeDrawer(GravityCompat.START);
+            return true;
+        });
+
+        // Set the default selection state in the drawer so "All Messages" is highlighted on load
+        navigationView.setCheckedItem(R.id.nav_all);
 
         checkSmsPermission();
     }
